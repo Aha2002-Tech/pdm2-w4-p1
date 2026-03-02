@@ -2,8 +2,6 @@ class StationaryObject extends GameObject {
     
     #solid;
     #colour;
-
-
     /**
      * Creates a new generic obstacle
      * @param {number} x The x coordinate
@@ -11,14 +9,14 @@ class StationaryObject extends GameObject {
      * @param {number} w The width of the obstacle
      * @param {number} h The height of the obstacle
      * @param {boolean} solid Whether or not the obstacle is solid.
-     * @param {Color} colour The colour of the obstacle
+     * @param {color} colour The colour of the obstacle
      */
     constructor(x, y, w, h, solid, colour) {
         super(x, y, w, h);
         this.#solid = solid;
         this.#colour = colour;
-    }
 
+    }
 
     /**
      * Checks if this object is solid
@@ -40,10 +38,15 @@ class StationaryObject extends GameObject {
     }
 }
 
+class Treasure extends StationaryObject {
+  constructor(x, y, width, height) {
+    super(x, y, width, height,false,"yallow");
+    this.points = 100; 
+    
+  }
+}
 
 class Wall extends StationaryObject {
-
-
     /**
      * Creates a new wall
      * @param {number} x The x coordinate

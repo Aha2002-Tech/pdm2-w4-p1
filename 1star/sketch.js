@@ -9,6 +9,7 @@ let grid;
 
 let playerIsMoving = false;
 
+
 function setup() {
     createCanvas(400, 400);
     createWalls();
@@ -23,7 +24,44 @@ function draw() {
     player.draw();
     // grid._showGrid();
     if (playerIsMoving) {
-        player.moveRight();
+       tryMovePlayer();
+    }
+}
+function tryMovePlayer() {
+    let newX, newY;
+    switch(key) {
+        case "w":
+        case "W":
+            newY = player.getY() - player.getSpeed();
+            if (!grid.isOccupied(player.getX(), newY) && !grid.isOccupied(player.getX() + player.getWidth(), newY)) {
+                player.moveUp();
+            }
+            break;
+        case "a":
+        case "A":
+            newX = player.getX() - player.getSpeed();
+            
+            if (!grid.isOccupied(newX, player.getY()) && !grid.isOccupied(newX, player.getY() + player.getHeight())) {
+                player.moveLeft();
+            }
+            break;
+        case "s":
+        case "S":
+            newY = player.getY() + player.getSpeed() + player.getHeight();
+           
+            if (!grid.isOccupied(player.getX(), newY) && !grid.isOccupied(player.getX() + player.getWidth(), newY)) {
+                player.moveDown();
+            }
+            break;
+        case "d":
+        case "D":
+        
+            newX = player.getX() + player.getSpeed() + player.getWidth();
+        
+            if (!grid.isOccupied(newX, player.getY()) && !grid.isOccupied(newX, player.getY() + player.getHeight())) {
+                player.moveRight();
+            }
+            break;
     }
 }
 

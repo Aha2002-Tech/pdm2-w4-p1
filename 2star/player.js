@@ -8,7 +8,7 @@ class Player extends GameObject {
      * @param {number} y 
      * @param {number} w 
      * @param {number} h 
-     * @param {Color} colour 
+     * @param {color} colour 
      * @param {number} speed
      */
     constructor(x, y, w, h, colour, speed) {
